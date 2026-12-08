@@ -165,6 +165,7 @@ li { margin-bottom: 8px; }
 li strong { color: var(--accent-yellow); }
 
 figure { margin: 32px 0; }
+.book-cover { max-width: 420px; margin-left: auto; margin-right: auto; }
 figcaption {
   font-family: var(--font-mono);
   font-size: 12px;

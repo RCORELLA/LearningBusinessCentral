@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Build a CronusConf attendee agent with Copilot Studio and Business Central, using knowledge for stable answers and the standard BC connector for live data.">
+<title>Copilots &amp; Agents for BC #2: Should I Go to CronusConf?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/images/favicon.png">
+</head>
+<body>
+<div class="titlebar">
+<span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+<span class="path">learning-business-central — posts/copilots-agents-bc-2-should-i-go-to-cronusconf.html</span>
+</div>
+<div class="tabbar">
+<div class="tab"><a href="../index.html"><span>index</span><span class="ext">.html</span></a></div>
+<div class="tab active"><span>copilots-agents-bc-2-should-i-go-to-cronusconf</span><span class="ext">.html</span></div>
+</div>
+<main>
+<div class="eyebrow">posts / copilots &amp; agents</div>
+<h1>Copilots &amp; Agents for BC #2: Should I Go to CronusConf?</h1>
+<p class="post-meta"><span class="author">Roberto Corella</span> <span class="date">December 9, 2026</span> <span class="tags">Business Central · Copilot Studio · Agents</span></p>
+
+<p><em>From a first question to a registration: building an attendee agent with Copilot Studio and Business Central.</em></p>
+
+<div class="callout">
+<strong>🎪 The CronusConf Chronicles, part 2 of 9.</strong> Follow one conference from the first attendee question to the last post-event follow-up, across four blogs and nine chapters of our book <em>Copilots and Agents for Dynamics 365 Business Central</em>. New here? Start with the series hub: <a href="https://demiliani.com/2026/12/07/copilots-agents-for-bc-1-the-cronusconf-chronicles-the-whole-story-in-8-agents/" target="_blank" rel="noopener">#1, The Whole Story in 8 Agents</a>.
+</div>
+
+<h2>The series at a glance</h2>
+<table>
+<thead>
+<tr><th scope="col">#</th><th scope="col">Date</th><th scope="col">Post</th><th scope="col">Author</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Dec 7</td><td><a href="https://demiliani.com/2026/12/07/copilots-agents-for-bc-1-the-cronusconf-chronicles-the-whole-story-in-8-agents/" target="_blank" rel="noopener">The Whole Story in 8 Agents</a></td><td>Stefano Demiliani</td></tr>
+<tr><td><strong>2</strong></td><td><strong>Dec 9</strong></td><td><strong>Should I Go to CronusConf? (you are here)</strong></td><td><strong>Roberto Corella</strong></td></tr>
+<tr><td>3</td><td>Dec 11</td><td>The Agenda Won't Build Itself</td><td>Dmitry Katson</td></tr>
+<tr><td>4</td><td>Dec 14</td><td>Trust, but Test</td><td>Dmitry Katson</td></tr>
+<tr><td>5</td><td>Dec 16</td><td>Invoices Don't Care About Keynotes</td><td>Roberto Corella</td></tr>
+<tr><td>6</td><td>Dec 18</td><td>Room 3 Is Overbooked, Please Fix It</td><td>Dmitry Katson</td></tr>
+<tr><td>7</td><td>Dec 21</td><td>Where's My Next Session?</td><td>Javier Armesto</td></tr>
+<tr><td>8</td><td>Dec 22</td><td>Who's in Charge Here?</td><td>Stefano Demiliani</td></tr>
+<tr><td>9</td><td>Dec 23</td><td>The Conference Is Over. The Learning Isn't.</td><td>Stefano Demiliani</td></tr>
+</tbody>
+</table>
+
+<h2>Every conference starts with a maybe.</h2>
+<p>Nobody buys a ticket on their first visit to a conference website. First comes a handful of small questions. Is the venue easy to reach? What does the ticket include? Which sessions are in the Development track? When does Sarah Miller speak?</p>
+<p>CronusConf is the fictional conference at the center of our book: 800 attendees, 40 speakers, 20 sponsors, three days, and a small Cronus Events team that has to answer the same questions again and again. The answers exist, but they live in different places. Some are in documents. Others are in Business Central.</p>
+<p>This post is about the agent that answers them, built with Copilot Studio, and about what I learned connecting it to Business Central. It's the heart of Chapter 2.</p>
+
+<h2>Two kinds of questions, two sources.</h2>
+<p>The first kind of question has a stable answer: venue, schedule format, FAQ. For those, the organizers prepared three PDFs, and we added them to the agent as knowledge. The agent searches them, answers from what it finds, and cites the source document.</p>
+<p>The second kind changes. Sessions move rooms, speakers get added, tracks get rebalanced. That data already lives in Business Central, so the agent shouldn't keep a copy. It should ask Business Central, using the standard Business Central connector.</p>
+<p>The rule of thumb I'd give any BC team: if the answer lives in a document that rarely changes, put it in knowledge. If it lives in Business Central, let the agent ask Business Central.</p>
+<figure>
+<a href="../assets/images/book/B36971_02_05.png" target="_blank" rel="noopener"><img src="../assets/images/book/B36971_02_05.png" alt="Copilot Studio agent configured with CronusConf PDF knowledge files and options for skills, tools and knowledge" loading="lazy"></a>
+<figcaption>The attendee agent combines instructions, skills and CronusConf documents as knowledge. Click to enlarge.</figcaption>
+</figure>
+
+<h2>Copilot Studio has two experiences now.</h2>
+<p>Before building anything, it's worth knowing that Copilot Studio currently offers two authoring experiences, and you choose one when you create the agent. The classic one (the standard harness) is built around topics, trigger phrases and a visual canvas. The new one (the GitHub Copilot harness) replaces that with natural language instructions and an orchestrator that decides at run time which knowledge, tools and skills to use.</p>
+<p>An agent can't be converted from one to the other, so the choice isn't cosmetic. For CronusConf we use the new one, because an attendee assistant is a broad, question-driven agent, exactly what it was designed for.</p>
+
+<h2>A skill is a short instruction, not a flow.</h2>
+<p>If you come from topics, the mental shift is smaller than it looks. A skill has three parts: a name, a description and instructions.</p>
+<p>The description does the job that trigger phrases used to do. You no longer list everything a user might say. You explain, in a sentence, when the skill should act. The instructions replace the canvas of nodes: they say what to ask, which tool to call and how to present the result.</p>
+<p>Take <code>session-browsing-by-track</code>. It asks the attendee which track they want (Development, Business, Consulting or Sponsors), calls Business Central, and presents title, speaker, time and room. Then it asks whether they want to know more about any session. That's the whole skill, and you can read it in ten seconds.</p>
+<p>One distinction saves a lot of confusion: tools are capabilities, skills are behavior. The skill doesn't contain the connector. It refers to it.</p>
+<p>The speaker lookup skill is where the details get interesting. The OData <code>contains()</code> function matches substrings, so it finds "Miller" inside "Sarah Miller", but it won't recover from a misspelling. That recovery is the orchestrator's job, so the instructions tell it what to do when nothing comes back, and how to tell two Millers apart (by company and job title). And because the speaker name on the session is a calculated field, which isn't a reliable target for an OData filter, the lookup takes two calls: first the speaker, then their sessions by speaker code.</p>
+
+<h2>The part that still lives in AL.</h2>
+<p>Here's the part every Business Central developer will recognize: <strong>the conference tables don't exist in Business Central</strong>. Attendees, speakers and sessions are custom tables, exposed through custom API pages. No amount of Copilot Studio configuration replaces that work.</p>
+<p>Two details are worth getting right. Every custom API page needs <code>ODataKeyFields</code> set to <code>SystemId</code>. And the publisher, group and version of the API form the category you'll see in the connector, so ours shows up as <code>cronusEvents.conference.v1.0</code>, right next to Microsoft's own categories.</p>
+<p>Once that's published, the agent needs nothing exotic. The <strong>Find records (V3)</strong> action accepts a free OData <code>$filter</code> and works the same with standard and custom tables, so no custom connector is needed. The development effort sits where a BC developer is strongest.</p>
+<figure>
+<a href="../assets/images/book/B36971_02_08.png" target="_blank" rel="noopener"><img src="../assets/images/book/B36971_02_08.png" alt="Copilot Studio tool picker showing Business Central connector actions, including Get record, Find records, Create record, Update record and Delete record" loading="lazy"></a>
+<figcaption>The standard Dynamics 365 Business Central connector exposes the record actions the agent needs. Click to enlarge.</figcaption>
+</figure>
+
+<h2>And if the answer is yes?</h2>
+<p>Then the attendee registers, and the agent switches from reading to writing. The registration skill collects name, email and company, summarizes them back and asks for explicit confirmation before touching Business Central. Only then does it call a tool that creates the attendee record and sends the payment link by email, and it returns the registration number.</p>
+<p>The connector can create records on its own, so why a workflow? Because here two things must happen as one unit: the record and the email. A workflow chains several services behind a single tool the skill can call once.</p>
+<p>There's more in the chapter, including a separate connected agent for speakers, who need to authenticate before uploading their presentation. But that's the next layer, and it deserves its own post.</p>
+
+<h2>What I'd take back to a BC project?</h2>
+<p><strong>Write every description for the orchestrator.</strong> The description decides when a skill or tool gets used. Overlapping or vague descriptions between skills cause routing mistakes, not errors, so the symptom is an agent that quietly does something else.</p>
+<p><strong>Know what Business Central gives you, and don't promise more.</strong> OData gives you substring matching, not fuzzy search. It doesn't support <code>OR</code> across different fields, and the connector allows 300 calls per connection every 60 seconds. A live event with hundreds of attendees can get close to that last one.</p>
+<p><strong>Test in Preview and read the Activity trace.</strong> Preview runs your draft, so you can iterate without publishing anything. The trace shows which knowledge sources were consulted, which skill was chosen and which tool was called, and it's the first place to look when the agent doesn't do what you expected. Remember that in the new experience, testing also consumes Copilot Credits.</p>
+
+<h2>Next at Cronus Events.</h2>
+<p>The attendee said yes, the conference has a program to build, and nobody has time to do it by hand. In <strong>#3: The Agenda Won't Build Itself</strong>, Dmitry Katson turns session proposals into an agenda. Coming <strong>December 11</strong>.</p>
+<p>Want the whole scenario, with the skills, the registration workflow, the speaker portal and the downloadable AL code? It's all in Chapter 2 of <em>Copilots and Agents for Dynamics 365 Business Central</em>: <strong><a href="https://www.amazon.com/Copilots-Agents-Dynamics-Business-Central-ebook/dp/B0HL97STB7?ref_=ast_author_mpb" target="_blank" rel="noopener">get the book on Amazon</a></strong>.</p>
+<figure class="book-cover">
+<a href="https://www.amazon.com/Copilots-Agents-Dynamics-Business-Central-ebook/dp/B0HL97STB7?ref_=ast_author_mpb" target="_blank" rel="noopener"><img src="../assets/images/book/bccopilotandagentsbook.webp" alt="Book cover of Copilots and Agents for Dynamics 365 Business Central by Stefano Demiliani, Dmitry Katson, Javier Armesto and Roberto Corella" loading="lazy"></a>
+<figcaption><em>Copilots and Agents for Dynamics 365 Business Central</em>. View the book on Amazon.</figcaption>
+</figure>
+
+<h2>Meet the authors</h2>
+<ul>
+<li><a href="https://www.linkedin.com/in/jarmesto/" target="_blank" rel="noopener"><strong>Javier Armesto</strong></a></li>
+<li><a href="https://www.linkedin.com/in/dmitrykatson/" target="_blank" rel="noopener"><strong>Dmitry Katson</strong></a></li>
+<li><a href="https://www.linkedin.com/in/stefano-demiliani/" target="_blank" rel="noopener"><strong>Stefano Demiliani</strong></a></li>
+<li><a href="https://www.linkedin.com/in/robertocorella/" target="_blank" rel="noopener"><strong>Roberto Corella</strong></a></li>
+</ul>
+
+</main>
+<div class="statusbar">
+<span>main</span>
+<span><a href="../index.html">← back to index</a></span>
+</div>
+<script data-goatcounter="https://learningbusinesscentral.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
