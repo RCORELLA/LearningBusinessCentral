@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Install the Business Central Word add-in and create a Purchase Order Word layout with a logo, from exporting the standard layout to approving it for use.">
+<title>How to Install the Business Central Add-in for Word to Build Your Reports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/images/favicon.png">
+</head>
+<body>
+<div class="titlebar">
+<span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+<span class="path">learning-business-central — posts/install-business-central-word-addin-en.html</span>
+</div>
+<div class="tabbar">
+<div class="tab"><a href="../index.html"><span>index</span><span class="ext">.html</span></a></div>
+<div class="tab active"><span>install-business-central-word-addin-en</span><span class="ext">.html</span></div>
+</div>
+<main>
+<div class="eyebrow">posts / reporting</div>
+<h1>How to Install the Business Central Add-in for Word to Build Your Reports</h1>
+<p class="meta"><span>Roberto Corella</span> <span><time datetime="2026-12-14">December 14, 2026</time></span> <span>Business Central &middot; Reporting &middot; Word layouts</span></p>
+
+<p>Report development in Business Central is moving increasingly toward <strong>Word layouts</strong>. They make it possible for anyone comfortable with Word to adjust a report without needing to work directly with RDLC. To make designing and editing those layouts easier, you can install the <strong>Business Central add-in for Word</strong>.</p>
+<p>In this article, we will install the add-in and test the complete workflow with a practical example: add a logo to a Purchase Order layout, import it into Business Central and make it available for use.</p>
+
+<h2>Why use the Word add-in?</h2>
+<p>For years, customizing a Business Central report often meant working with <strong>RDLC</strong>, a powerful format that requires specific technical knowledge. Word layouts offer a more approachable alternative: if you know your way around Word, you can make many report changes yourself.</p>
+<p>The add-in makes working with those layouts more comfortable, and it gains new features over time. That means more tools are becoming available for designing and adjusting reports directly in Word.</p>
+
+<h2>Three layout types in Business Central</h2>
+<p>Open the <strong>Report Layouts</strong> page to see the layouts available for a report. Business Central supports three types:</p>
+<ul>
+<li><strong>RDLC</strong>, the traditional report format.</li>
+<li><strong>Word</strong>.</li>
+<li><strong>Excel</strong>.</li>
+</ul>
+<p>The output is generated using the layout selected for that report. For this walkthrough, we will use the <strong>Purchase Order</strong>. Search for it in Report Layouts and you will find several Word layouts, including the standard layout, a blue version, an email body layout and the one currently marked as default.</p>
+<figure>
+<a href="../assets/images/Addin/screenLayoutReports.png" target="_blank" rel="noopener"><img src="../assets/images/Addin/screenLayoutReports.png" alt="Business Central Report Layouts page showing the available Purchase Order layouts" loading="lazy"></a>
+<figcaption>Review the available Purchase Order layouts from the Report Layouts page.</figcaption>
+</figure>
+
+<h2>Step 1: Export an existing Word layout</h2>
+<p>Start from a layout that already works rather than building a document from scratch. Select the standard Purchase Order Word layout and export it. Business Central downloads a Word document containing the layout and its existing structure.</p>
+<p>Open the document and enable editing. Before making changes, we will expose Word's developer tools and add the Business Central add-in.</p>
+
+<h2>Step 2: Enable the Developer tab in Word</h2>
+<p>The <strong>Developer</strong> tab is hidden in Word by default. To show it:</p>
+<ol>
+<li>Go to <strong>File &rarr; Options</strong>.</li>
+<li>Open <strong>Customize Ribbon</strong>.</li>
+<li>In the list on the right, check <strong>Developer</strong>.</li>
+<li>Click <strong>OK</strong>.</li>
+</ol>
+<p>The Developer tab now appears in the ribbon. The exported layout includes the report fields in XML format, ready to be positioned and formatted in the document.</p>
+<figure>
+<a href="../assets/images/Addin/developerMenu.png" target="_blank" rel="noopener"><img src="../assets/images/Addin/developerMenu.png" alt="Microsoft Word ribbon with the Developer tab enabled" loading="lazy"></a>
+<figcaption>Enable the Developer tab to access Word's document-template tools.</figcaption>
+</figure>
+
+<h2>Step 3: Install the Business Central add-in</h2>
+<p>With the exported document open in Word:</p>
+<ol>
+<li>Go to <strong>Home &rarr; Add-ins &rarr; Manage Add-ins</strong>.</li>
+<li>Find the <strong>Business Central</strong> add-in and add it.</li>
+</ol>
+<p>You may see two versions: <strong>2.14</strong> and the newer <strong>3.0</strong>. Unless you have a specific reason to use the older version, choose 3.0 to get the latest improvements.</p>
+<figure>
+<a href="../assets/images/Addin/addinVersions.png" target="_blank" rel="noopener"><img src="../assets/images/Addin/addinVersions.png" alt="Business Central Word add-in listings for versions 2.14 and 3.0" loading="lazy"></a>
+<figcaption>Choose version 3.0 unless you have a reason to use version 2.14.</figcaption>
+</figure>
+<p>After installation, a Business Central menu appears in the Word ribbon. The first versions offered only a few options; updates have continued to add more tools for building reports.</p>
+<figure>
+<a href="../assets/images/Addin/addinMenu.png" target="_blank" rel="noopener"><img src="../assets/images/Addin/addinMenu.png" alt="Business Central add-in menu available in the Word ribbon" loading="lazy"></a>
+<figcaption>The Business Central menu appears in the Word ribbon after you install the add-in.</figcaption>
+</figure>
+
+<h2>Step 4: Add a logo to test the workflow</h2>
+<p>To test the end-to-end process, make a small, visible change to the Purchase Order: insert a logo, such as the ISO logo used in this example. Place the image where you want it to appear, then save the document.</p>
+<p>This simple edit lets us verify the complete cycle: export the layout, modify it in Word, import it into Business Central and use it to generate a document.</p>
+
+<h2>Fix a document template error</h2>
+<p>Occasionally, a Microsoft template is attached to the document when it is saved. If that template is not available on your machine, you may encounter an error when you import the layout and open the document in Business Central.</p>
+<p>To replace the attached template:</p>
+<ol>
+<li>Return to the document in Word.</li>
+<li>Open <strong>Developer &rarr; Document Template</strong>.</li>
+<li>Click <strong>Attach</strong> and select the <strong>Normal</strong> template.</li>
+<li>Click <strong>OK</strong>, close the dialog and save the document.</li>
+</ol>
+<p>With the template changed to Normal, the document should import without that issue.</p>
+
+<h2>Step 5: Create the layout in Business Central</h2>
+<p>Return to <strong>Report Layouts</strong> and create a new layout with these settings:</p>
+<ul>
+<li><strong>Report ID:</strong> 1322 (Purchase Order).</li>
+<li><strong>Name:</strong> for example, <em>Purchase order with ISO logo</em>.</li>
+<li><strong>Type:</strong> Word, not Excel.</li>
+<li><strong>Email body:</strong> No; this layout is for the report document, not an email body.</li>
+<li><strong>Availability:</strong> All companies, as shown in another video on the channel.</li>
+</ul>
+<figure>
+<a href="../assets/images/Addin/newLayout.png" target="_blank" rel="noopener"><img src="../assets/images/Addin/newLayout.png" alt="Business Central dialog for creating a new Word report layout" loading="lazy"></a>
+<figcaption>Set the report ID, layout name, type and availability before importing the Word document.</figcaption>
+</figure>
+<p>Accept the settings and drag the Word document into the import dialog. If the import succeeds, Business Central creates the new layout.</p>
+
+<h2>Step 6: Approve the layout</h2>
+<p>A new layout starts in <strong>Draft</strong> status, which means it cannot be used yet. Open the layout, go to <strong>Layout Status</strong> and change the status to <strong>Approved</strong>.</p>
+<p>Now open a Purchase Order and generate its document using the new layout. Check that the logo appears in the position you chose.</p>
+<figure>
+<a href="../assets/images/Addin/reportExample.png" target="_blank" rel="noopener"><img src="../assets/images/Addin/reportExample.png" alt="Generated Purchase Order document showing the added ISO logo" loading="lazy"></a>
+<figcaption>The generated Purchase Order uses the approved Word layout and displays the logo.</figcaption>
+</figure>
+
+<h2>Practical recommendations</h2>
+<ul>
+<li><strong>Start from an exported standard layout.</strong> Its XML fields are already available to use in Word.</li>
+<li><strong>Install version 3.0 of the add-in</strong> unless you need to stay on an older version.</li>
+<li><strong>Check the document template before saving.</strong> Replacing an unavailable template with Normal can prevent an import error.</li>
+<li><strong>Approve the layout when you finish.</strong> A draft layout cannot be used to generate a report.</li>
+</ul>
+<p>With the add-in installed and the layout approved, you are ready to start creating and modifying your own Word reports. In the next article, we will look more closely at the different options the add-in provides.</p>
+
+<h2 id="video">Watch it in action</h2>
+<p>Watch the complete process in the video below, or <a href="https://youtu.be/y31uvlWEvC8" target="_blank" rel="noopener">open it directly on YouTube</a>.</p>
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/y31uvlWEvC8" title="Install the Business Central Word add-in and create a report layout" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+</div>
+
+<div class="callout">
+If you found this content useful, you can <a href="https://buymeacoffee.com/rcorella" target="_blank" rel="noopener">buy me a coffee</a> &mdash; it helps me keep writing and recording. Thank you!
+</div>
+</main>
+<div class="statusbar">
+<span>main</span>
+<span><a href="../index.html">&larr; back to index</a></span>
+</div>
+<script data-goatcounter="https://learningbusinesscentral.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
