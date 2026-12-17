@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore the standard Business Central copilots and agents that help Cronus Events manage invoices, expenses, bank reconciliation and sponsor orders.">
+<title>Copilots &amp; Agents for BC #5: Invoices Don't Care About Keynotes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/images/favicon.png">
+</head>
+<body>
+<div class="titlebar">
+<span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+<span class="path">learning-business-central — posts/copilots-agents-bc-5-invoices-dont-care-about-keynotes.html</span>
+</div>
+<div class="tabbar">
+<div class="tab"><a href="../index.html"><span>index</span><span class="ext">.html</span></a></div>
+<div class="tab"><a href="copilots-agents-bc-2-should-i-go-to-cronusconf.html"><span>copilots-agents-bc-2-should-i-go-to-cronusconf</span><span class="ext">.html</span></a></div>
+<div class="tab active"><span>copilots-agents-bc-5-invoices-dont-care-about-keynotes</span><span class="ext">.html</span></div>
+</div>
+<main>
+<div class="eyebrow">posts / copilots &amp; agents</div>
+<h1>Copilots &amp; Agents for BC #5: Invoices Don't Care About Keynotes</h1>
+<p class="post-meta"><span class="author">Roberto Corella</span> <span class="date">December 17, 2026</span> <span class="tags">Business Central · Agents · Payables Agent</span></p>
+
+<p><em>Nobody has ever put “approve the catering invoice” on a conference agenda. It still has to happen, hundreds of times, before anyone gets on a stage. Here is what Business Central already does about it, out of the box, without a single line of code.</em></p>
+
+<div class="callout">
+<strong>🎪 The CronusConf Chronicles, part 5 of 9.</strong> Follow one conference from the first attendee question to the last post-event follow-up, across four blogs and nine chapters of <em>Copilots and Agents for Dynamics 365 Business Central</em>. New here? <a href="https://demiliani.com/2026/12/07/copilots-agents-for-bc-1-the-cronusconf-chronicles-the-whole-story-in-8-agents/" target="_blank" rel="noopener">Start with #1, The Whole Story in 8 Agents</a>, or read <a href="copilots-agents-bc-2-should-i-go-to-cronusconf.html">#2, Should I Go to CronusConf?</a>.
+</div>
+
+<h2>The part of the conference nobody streams</h2>
+<p>Our fictional company, Cronus Events, is organizing CronusConf. The keynotes get the glory, but from the finance department's point of view a conference is three intense periods in a row.</p>
+<p>Before the event, the convention center sends the venue deposit, the catering company invoices every tasting, the hotel invoices the speakers' room block, and the print shop invoices banners and badges. During the event, nobody is at a desk, and the team spends on taxis, meals and last-minute supplies. After the doors close, the final invoices land, the last sponsor payments arrive, and everything has to be reconciled before anyone can say what the conference actually cost.</p>
+<p>That is repetitive, document-heavy work, and it is exactly what the standard Copilot features and agents in Business Central were designed for. <strong>Chapter 5</strong> of the book, <em>Discovering Business Central Integrated AI Features and Agents</em>, is about using them as they ship: no AL, no Copilot Studio, no custom agents. Those come in other chapters. This one is for the consultant or finance lead who asks, on Monday morning, “what can I switch on today?”</p>
+
+<h2>Governance first, because agents are users</h2>
+<p>Before an agent reads a mailbox and creates documents in your company, you want to know which switches exist and who can flip them. The <strong>Copilot &amp; agent capabilities</strong> page is where you activate or deactivate each capability, and its <strong>Billing Type</strong> column is your first cost check: most assistive copilots are <em>Not Billed</em>, while the Payables Agent, the Sales Order Agent and the Expense Agent are the ones <em>Microsoft Billed</em>, because they consume Copilot Credits.</p>
+<p>An agent is itself a user. It has its own permission sets (the Payables Agent runs with <code>PAYABLES AG. – RUN</code>), its own profile, and an access list that says who can work with it and who can configure it. For Cronus Events, the AP clerk works with the agent and only the finance manager can configure it. The chapter also covers the permissions behind each copilot, data movement, and the order in which to do things so that nothing surprises you later.</p>
+
+<h2>The Payables Agent, one invoice at a time</h2>
+<p>The Payables Agent is the flagship finance agent and the first one Cronus Events activates. It monitors a mailbox, extracts the data from vendor invoice PDFs, identifies the vendor, drafts the purchase invoice and asks a person to review it when it is not confident. It is listed as generally available.</p>
+<figure>
+<a href="../assets/images/book5/fig-5-11-payables-flow.png" target="_blank" rel="noopener"><img src="../assets/images/book5/fig-5-11-payables-flow.png" alt="Process flow of the Payables Agent for a catering invoice, from vendor email to purchase invoice" loading="lazy"></a>
+<figcaption>How the Payables Agent turns a catering invoice email into a purchase invoice. Click to enlarge.</figcaption>
+</figure>
+<p>Look at the flow: the agent works, a human reviews, the agent works again, a human reviews again, and only then does Business Central's standard approval and posting take over. That is the design. The agent does the typing; people keep the decisions.</p>
+<p>The chapter follows a real case: the partner hotel's invoice for the speakers' room block. The hotel is not a vendor yet, so the agent stops and asks. If you tell it to, it creates the vendor from the extracted data, and it creates it <strong>blocked</strong> until a person unblocks it. Then it drafts the four invoice lines as G/L account lines, flags the fields that need review, and explains why it chose each value.</p>
+<figure>
+<a href="../assets/images/book5/fig-5-17-draft-invoice.png" target="_blank" rel="noopener"><img src="../assets/images/book5/fig-5-17-draft-invoice.png" alt="Purchase document draft created by the Payables Agent for the hotel invoice, with the review bar and drafted lines" loading="lazy"></a>
+<figcaption>The draft for the hotel invoice, with the agent's review bar and the lines it drafted. Click to enlarge.</figcaption>
+</figure>
+
+<h2>The settings that decide whether it works</h2>
+<p>Most of the success with this agent is decided before the first invoice arrives. A few things the chapter walks through step by step:</p>
+<ul>
+<li><strong>The mailbox.</strong> Use an internal shared mailbox that is not exposed to vendors, and let your AP team forward invoices to it. A person sees each invoice first, which helps detect fraud. Don't share that mailbox with the Sales Order Agent, because two agents on the same mailbox can fight over the same emails.</li>
+<li><strong>The limits.</strong> It only processes PDF attachments, skips emails with more than 10 attachments, ignores PDFs over 10 pages or 5 MB, and handles up to 100 emails and 500 invoices per day. Plenty for an event company, but better to know in advance.</li>
+<li><strong>Email review.</strong> Always, Never, or Manage per sender. With the third option, the venue, the caterer, the hotel and the print shop become known senders and skip the email review, while anything from a new address still stops for a person.</li>
+<li><strong>The free trial.</strong> In a production environment you can try the agent with up to 50 invoices without consuming billable credits, which is the best way to estimate your real consumption. It is not available in sandboxes, and the chapter explains the extra prerequisite you need there.</li>
+</ul>
+
+<h2>What it will not do (and why that is good news)</h2>
+<p>The Payables Agent drafts purchase invoices. It does not post them, it does not support approval flows or anomaly detection, and it gives you no vendor approval capabilities. A vendor created by the agent stays blocked on purpose, so the callback to the vendor's finance department remains a human control. In an audited finance process, that narrow scope is a feature, not a limitation. The chapter makes the same argument about permissions: don't give an agent broad access “just in case”.</p>
+<p>For service invoices, where the quantity is almost always 1, the agent now matches against purchase order lines using the line amount and the expected receipt date, so it can tell the catering for day one from the catering for day two. It is a nice example of how these agents work: you don't get a new algorithm, you get a page with two more fields, and the agent reads pages the way a user does.</p>
+
+<h2>The rest of the finance team</h2>
+<p>The invoice is only one stream. Chapter 5 covers the rest of what Business Central ships with:</p>
+<ul>
+<li><strong>Bank reconciliation with Copilot.</strong> It runs after automatch and proposes matches for what is left. A sponsor that pays its Gold package and its booth invoice in one transfer is exactly the case it was made for, and nothing is saved until you choose <em>Keep it</em>.</li>
+<li><strong>Sales Order Agent.</strong> It turns sponsor emails into quotes and orders. Be precise about its scope: it does <em>not</em> create or post invoices, which stay a standard finance process. It always starts with a quote, and it identifies the sender only by the email address on a contact card.</li>
+<li><strong>Expense Agent</strong> (production-ready preview). Team members upload receipts from a web app, a mobile app or a shared mailbox, without needing a Business Central license. It extracts, categorizes, checks the policy and builds the expense reports. It charges a flat number of Copilot Credits per receipt (50 at the time of writing).</li>
+<li><strong>Unified Copilot chat</strong> (preview). Ask in plain English for the purchase invoices pending to post with the CRONUSCONF dimension, and it finds the twelve invoices, builds the Excel file and shows the filter it applied.</li>
+</ul>
+<figure>
+<a href="../assets/images/book5/fig-5-09-chat-excel.png" target="_blank" rel="noopener"><img src="../assets/images/book5/fig-5-09-chat-excel.png" alt="Unified Copilot chat finding purchase invoices and creating an Excel workbook" loading="lazy"></a>
+<figcaption>Unified Copilot chat finds the filtered invoices and creates an Excel file. Click to enlarge.</figcaption>
+</figure>
+
+<h2>Keep an eye on the credits</h2>
+<p>Autonomy needs supervision, and the chapter closes with it: how to review the tasks that need attention, and what happens when Copilot Credits run out. The Payables Agent and the Sales Order Agent stop processing new emails but stay active, and when credits come back they process everything that piled up in the meantime, which can eat a big part of the renewed credits very quickly. The chapter ends with a short operational checklist for the weeks before the event.</p>
+
+<h2>One rule to take home</h2>
+<p>There is a pattern that runs through all three agents, and it is the one I would put on a slide if this were a keynote: <strong>they identify people by email address, and only by email address.</strong> The Payables Agent works from the sender of the monitored mailbox, the Sales Order Agent matches the sender with the E-Mail field of a contact card, and the Expense Agent matches it with the Expense Users list. Clean, current email data in your master records is not a detail in an agentic setup. It is the security boundary.</p>
+
+<h2>Want the whole story?</h2>
+<p>This post is a tour. The chapter has the step-by-step configuration of every agent, the permission tables for each copilot, the 28 figures taken from a real Business Central environment, and the caveats that only show up when you test in a sandbox. If your finance team is the one that has to survive the next event (or the next quarter close), <strong><a href="https://www.amazon.com/Copilots-Agents-Dynamics-Business-Central-ebook/dp/B0HL97STB7?ref_=ast_author_mpb" target="_blank" rel="noopener">the book is on Amazon</a></strong>.</p>
+<p>Next in the series, on December 18: <strong>Room 3 Is Overbooked, Please Fix It</strong>, by Dmitry Katson.</p>
+
+<h2>The CronusConf Chronicles</h2>
+<table>
+<thead>
+<tr><th scope="col">#</th><th scope="col">Date</th><th scope="col">Post</th><th scope="col">Author</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Dec 7</td><td><a href="https://demiliani.com/2026/12/07/copilots-agents-for-bc-1-the-cronusconf-chronicles-the-whole-story-in-8-agents/" target="_blank" rel="noopener">The Whole Story in 8 Agents</a></td><td>Stefano Demiliani</td></tr>
+<tr><td>2</td><td>Dec 9</td><td><a href="copilots-agents-bc-2-should-i-go-to-cronusconf.html">Should I Go to CronusConf?</a></td><td>Roberto Corella</td></tr>
+<tr><td>3</td><td>Dec 11</td><td><a href="https://katson.com/copilots-agents-bc-3-the-agenda-wont-build-itself/">The Agenda Won't Build Itself</a></td><td>Dmitry Katson</td></tr>
+<tr><td>4</td><td>Dec 14</td><td><a href="https://katson.com/copilots-agents-bc-4-trust-but-test/">Trust, but Test</a></td><td>Dmitry Katson</td></tr>
+<tr><td><strong>5</strong></td><td><strong>Dec 17</strong></td><td><strong>Invoices Don't Care About Keynotes (you are here)</strong></td><td><strong>Roberto Corella</strong></td></tr>
+<tr><td>6</td><td>Dec 18</td><td>Room 3 Is Overbooked, Please Fix It</td><td>Dmitry Katson</td></tr>
+<tr><td>7</td><td>Dec 21</td><td>Where's My Next Session?</td><td>Javier Armesto</td></tr>
+<tr><td>8</td><td>Dec 22</td><td>Who's in Charge Here?</td><td>Stefano Demiliani</td></tr>
+<tr><td>9</td><td>Dec 23</td><td>The Conference Is Over. The Learning Isn't.</td><td>Stefano Demiliani</td></tr>
+</tbody>
+</table>
+
+<figure class="book-cover">
+<a href="https://www.amazon.com/Copilots-Agents-Dynamics-Business-Central-ebook/dp/B0HL97STB7?ref_=ast_author_mpb" target="_blank" rel="noopener"><img src="../assets/images/book/bccopilotandagentsbook.webp" alt="Book cover of Copilots and Agents for Dynamics 365 Business Central by Stefano Demiliani, Dmitry Katson, Javier Armesto and Roberto Corella" loading="lazy"></a>
+<figcaption><em>Copilots and Agents for Dynamics 365 Business Central</em>. View the book on Amazon.</figcaption>
+</figure>
+
+<h2>Meet the authors</h2>
+<ul>
+<li><a href="https://www.linkedin.com/in/jarmesto/" target="_blank" rel="noopener"><strong>Javier Armesto</strong></a></li>
+<li><a href="https://www.linkedin.com/in/dmitrykatson/" target="_blank" rel="noopener"><strong>Dmitry Katson</strong></a></li>
+<li><a href="https://www.linkedin.com/in/stefano-demiliani/" target="_blank" rel="noopener"><strong>Stefano Demiliani</strong></a></li>
+<li><a href="https://www.linkedin.com/in/robertocorella/" target="_blank" rel="noopener"><strong>Roberto Corella</strong></a></li>
+</ul>
+
+</main>
+<div class="statusbar">
+<span>main</span>
+<span><a href="../index.html">← back to index</a></span>
+</div>
+<script data-goatcounter="https://learningbusinesscentral.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
