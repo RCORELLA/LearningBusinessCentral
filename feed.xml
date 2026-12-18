@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Learning Business Central — Roberto Corella</title>
+    <link>https://rcorella.github.io/LearningBusinessCentral/</link>
+    <description>Notes on Business Central development, AL, and agentic coding, by Roberto Corella.</description>
+    <language>en</language>
+    <lastBuildDate>Thu, 17 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <atom:link href="https://rcorella.github.io/LearningBusinessCentral/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>Copilots &amp; Agents for BC #5: Invoices Don't Care About Keynotes</title>
+      <link>https://rcorella.github.io/LearningBusinessCentral/posts/copilots-agents-bc-5-invoices-dont-care-about-keynotes.html</link>
+      <guid isPermaLink="true">https://rcorella.github.io/LearningBusinessCentral/posts/copilots-agents-bc-5-invoices-dont-care-about-keynotes.html</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Standard BC copilots and agents helping a sample events company with payables, expenses, bank reconciliation, and sponsor orders.</description>
+    </item>
+
+    <item>
+      <title>How to Install the Business Central Add-in for Word to Build Your Reports</title>
+      <link>https://rcorella.github.io/LearningBusinessCentral/posts/install-business-central-word-addin-en.html</link>
+      <guid isPermaLink="true">https://rcorella.github.io/LearningBusinessCentral/posts/install-business-central-word-addin-en.html</guid>
+      <pubDate>Mon, 14 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Installing the BC Word add-in and building a Purchase Order layout with a logo, including a template fix and an approval step.</description>
+    </item>
+
+    <item>
+      <title>Copilots &amp; Agents for BC #2: Should I Go to CronusConf?</title>
+      <link>https://rcorella.github.io/LearningBusinessCentral/posts/copilots-agents-bc-2-should-i-go-to-cronusconf.html</link>
+      <guid isPermaLink="true">https://rcorella.github.io/LearningBusinessCentral/posts/copilots-agents-bc-2-should-i-go-to-cronusconf.html</guid>
+      <pubDate>Wed, 09 Dec 2026 08:00:00 GMT</pubDate>
+      <description>Building a CronusConf attendee agent with Copilot Studio, PDF knowledge, and live BC data.</description>
+    </item>
+
+    <item>
+      <title>Dynamics 365 Activate is here. Where is the one for NAV?</title>
+      <link>https://rcorella.github.io/LearningBusinessCentral/posts/dynamics-365-activate-nav-business-central-en.html</link>
+      <guid isPermaLink="true">https://rcorella.github.io/LearningBusinessCentral/posts/dynamics-365-activate-nav-business-central-en.html</guid>
+      <pubDate>Fri, 20 Nov 2026 08:00:00 GMT</pubDate>
+      <description>Considers what an Activate-style migration tool for NAV and Business Central could look like, and why on-premises customers stay put.</description>
+    </item>
+
+    <item>
+      <title>Connect Business Central to Microsoft Fabric: Step-by-Step Guide (BC 29.1)</title>
+      <link>https://rcorella.github.io/LearningBusinessCentral/posts/connect-business-central-microsoft-fabric-en.html</link>
+      <guid isPermaLink="true">https://rcorella.github.io/LearningBusinessCentral/posts/connect-business-central-microsoft-fabric-en.html</guid>
+      <pubDate>Wed, 11 Nov 2026 08:00:00 GMT</pubDate>
+      <description>Setting up the native Fabric connector in BC 29.1, including a mirrored database, Entra ID, table and company selection, and sync monitoring. Includes screenshots and a video.</description>
+    </item>
+
+    <item>
+      <title>Directions EMEA 2026 Paris: Business Central Recap</title>
+      <link>https://rcorella.github.io/LearningBusinessCentral/posts/directions-emea-2026-paris-en.html</link>
+      <guid isPermaLink="true">https://rcorella.github.io/LearningBusinessCentral/posts/directions-emea-2026-paris-en.html</guid>
+      <pubDate>Mon, 09 Nov 2026 08:00:00 GMT</pubDate>
+      <description>Recap of BC announcements covering native Copilot, MCP, Business Skills, AI pricing, and migration news.</description>
+    </item>
+
+    <item>
+      <title>Copilot Can Now Write Data in Business Central 29</title>
+      <link>https://rcorella.github.io/LearningBusinessCentral/posts/copilot-writing-data-business-central-29-en.html</link>
+      <guid isPermaLink="true">https://rcorella.github.io/LearningBusinessCentral/posts/copilot-writing-data-business-central-29-en.html</guid>
+      <pubDate>Thu, 05 Nov 2026 08:00:00 GMT</pubDate>
+      <description>Copilot creating and updating records in BC 29, with customer, item, and payment journal examples and review steps that keep users in control.</description>
+    </item>
+
+    <item>
+      <title>Deploy Your PTEs with the Admin Center API Before Business Central v30</title>
+      <link>https://rcorella.github.io/LearningBusinessCentral/posts/admin-center-pte-deployment.html</link>
+      <guid isPermaLink="true">https://rcorella.github.io/LearningBusinessCentral/posts/admin-center-pte-deployment.html</guid>
+      <pubDate>Thu, 24 Sep 2026 08:00:00 GMT</pubDate>
+      <description>Extension upload from the Extension Management page is being removed in v30. Covers deploying through the Admin Center and automating it with its API.</description>
+    </item>
+
+    <item>
+      <title>How to Use Your GitHub Copilot Skills, Prompts and Instructions Across Every VS Code Project</title>
+      <link>https://rcorella.github.io/LearningBusinessCentral/posts/copilot-skills-prompts-instructions-en.html</link>
+      <guid isPermaLink="true">https://rcorella.github.io/LearningBusinessCentral/posts/copilot-skills-prompts-instructions-en.html</guid>
+      <pubDate>Tue, 15 Sep 2026 08:00:00 GMT</pubDate>
+      <description>Keeping Copilot instructions, prompts, and skills in one user-level folder so they work across all VS Code projects.</description>
+    </item>
+
+    <item>
+      <title>Isolated Storage in Business Central: The Right Way to Keep Your Secrets Safe</title>
+      <link>https://rcorella.github.io/LearningBusinessCentral/posts/isolated-storage-business-central-en.html</link>
+      <guid isPermaLink="true">https://rcorella.github.io/LearningBusinessCentral/posts/isolated-storage-business-central-en.html</guid>
+      <pubDate>Tue, 25 Aug 2026 08:00:00 GMT</pubDate>
+      <description>Using Isolated Storage to keep API keys, client secrets, and passwords away from the database, debugger, and third-party extensions, with a Set/Get/Contains/Delete walkthrough.</description>
+    </item>
+
+    <item>
+      <title>BC Quality: Auditing Your Business Central Code (Human-Written or Agent-Written)</title>
+      <link>https://rcorella.github.io/LearningBusinessCentral/posts/agentic-development-bcquality.html</link>
+      <guid isPermaLink="true">https://rcorella.github.io/LearningBusinessCentral/posts/agentic-development-bcquality.html</guid>
+      <pubDate>Mon, 17 Aug 2026 08:00:00 GMT</pubDate>
+      <description>Fifth in the agentic AL series. Uses Microsoft's BC Quality knowledge base, a reviewer agent, and an HTML report to audit AL code.</description>
+    </item>
+
+    <item>
+      <title>Agentic Development in Business Central: Turning Prompts into Persistent Agents</title>
+      <link>https://rcorella.github.io/LearningBusinessCentral/posts/agentic-development-agents.html</link>
+      <guid isPermaLink="true">https://rcorella.github.io/LearningBusinessCentral/posts/agentic-development-agents.html</guid>
+      <pubDate>Sat, 08 Aug 2026 08:00:00 GMT</pubDate>
+      <description>Fourth in the series. Combines instructions, skills, and prompts into a persistent agent role, with a requirements-consultant example that hands off to an architect.</description>
+    </item>
+
+    <item>
+      <title>Agentic Development in Business Central: Using Prompts to Automate Repetitive Tasks</title>
+      <link>https://rcorella.github.io/LearningBusinessCentral/posts/agentic-development-prompts.html</link>
+      <guid isPermaLink="true">https://rcorella.github.io/LearningBusinessCentral/posts/agentic-development-prompts.html</guid>
+      <pubDate>Wed, 05 Aug 2026 08:00:00 GMT</pubDate>
+      <description>Creating .prompt.md files to automate repetitive tasks and standardize workflows in a coding agent.</description>
+    </item>
+
+    <item>
+      <title>Agentic Development in Business Central: Using Skills to Teach Your Coding Agent</title>
+      <link>https://rcorella.github.io/LearningBusinessCentral/posts/agentic-development-skills.html</link>
+      <guid isPermaLink="true">https://rcorella.github.io/LearningBusinessCentral/posts/agentic-development-skills.html</guid>
+      <pubDate>Wed, 29 Jul 2026 08:00:00 GMT</pubDate>
+      <description>Second in the series. Explains how skills differ from instructions, with an example that replaces generic errors with informative ErrorInfo messages.</description>
+    </item>
+
+    <item>
+      <title>Agentic Development in Business Central: Using Instructions to Guide Your Coding Agent</title>
+      <link>https://rcorella.github.io/LearningBusinessCentral/posts/agentic-development-instructions.html</link>
+      <guid isPermaLink="true">https://rcorella.github.io/LearningBusinessCentral/posts/agentic-development-instructions.html</guid>
+      <pubDate>Fri, 24 Jul 2026 08:00:00 GMT</pubDate>
+      <description>First in the series. A plain-text instructions file changes what a coding agent generates, from naming conventions to language rules.</description>
+    </item>
+
+  </channel>
+</rss>
